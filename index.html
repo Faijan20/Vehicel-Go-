@@ -1,356 +1,353 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VehicleGo | Find your perfect ride</title>
+<meta name="description" content="Discover cars, bikes and scooters with VehicleGo. Your journey, your vehicle, your choice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#105fe8;--primary-dark:#0849bd;--bg:#ffffff;--soft:#f3f7ff;--ink:#14213d;--muted:#56637a;
+  --line:#e2e9f5;--card:#ffffff;--sky:#dbe8ff;--road:#14213d;--on-primary:#ffffff;--navy:#0f1c3a;--on-navy:#eaf0ff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#5b97ff;--primary-dark:#8bb6ff;--bg:#0b1220;--soft:#101a2e;--ink:#eaf0ff;--muted:#9fb0cc;
+  --line:#1f2c47;--card:#111c33;--sky:#162646;--road:#050a14;--on-primary:#06122b;--navy:#0a1730;--on-navy:#eaf0ff;}}
+:root[data-theme="dark"]{--primary:#5b97ff;--primary-dark:#8bb6ff;--bg:#0b1220;--soft:#101a2e;--ink:#eaf0ff;--muted:#9fb0cc;
+  --line:#1f2c47;--card:#111c33;--sky:#162646;--road:#050a14;--on-primary:#06122b;--navy:#0a1730;--on-navy:#eaf0ff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));height:100%}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+.container{width:min(1160px,90%);margin-inline:auto}
+section{padding:96px 0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;max-width:16ch}
+.lead{color:var(--muted);font-size:1.1rem;max-width:52ch;margin-top:18px}
+.kicker{color:var(--primary);font-weight:700;font-size:.95rem;margin-bottom:14px;display:block}
 
-    <title>VehicleGo | Find Your Perfect Ride</title>
-    <meta name="description" content="Discover cars, bikes and scooters with VehicleGo. Your journey, your vehicle, your choice.">
-    <meta name="theme-color" content="#105fe8">
+/* header */
+.header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;display:inline-flex;align-items:center}
+.logo img{height:42px;width:auto;max-width:180px;object-fit:contain;display:block}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a{font-weight:500;font-size:.95rem;color:var(--muted);transition:color .2s}
+.menu a:hover{color:var(--ink)}
+.menu .cta{background:var(--primary);color:var(--on-primary);padding:11px 22px;border-radius:999px;font-weight:700}
+.menu .cta:hover{background:var(--primary-dark);color:var(--on-primary)}
+.toggle{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.toggle span{width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
+.toggle.on span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.toggle.on span:nth-child(2){opacity:0}
+.toggle.on span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+/* hero */
+.hero{padding:72px 0 0;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:700;transition:transform .2s,background .2s;border:2px solid transparent}
+.btn-p{background:var(--primary);color:var(--on-primary)}
+.btn-p:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-o{border-color:var(--line);color:var(--ink)}
+.btn-o:hover{border-color:var(--primary);color:var(--primary)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:.95rem;font-weight:500}
+.scene{width:100%;height:auto;display:block}
+.car-drive{animation:drive 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{transform:translateX(-120px);opacity:0}to{transform:none;opacity:1}}
+.dash{animation:road 1.2s linear infinite}
+@keyframes road{to{stroke-dashoffset:-60}}
 
-    <link rel="stylesheet" href="style.css">
+.media{position:relative;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(16,95,232,.55)}
+.media .scene{border-radius:0}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.v-art{position:relative;overflow:hidden}
+.v-art .ph{transition:transform .5s}
+.v-card:hover .v-art .ph{transform:scale(1.05)}
+/* vehicles */
+.head{margin-bottom:48px}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.v-card{border:1px solid var(--line);border-radius:28px;background:var(--card);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.v-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px -22px rgba(16,95,232,.45)}
+.v-art{background:var(--sky);aspect-ratio:4/3;display:grid;place-items:center}
+.v-art svg{width:78%;height:auto}
+.v-info{padding:26px 28px 30px}
+.v-info small{color:var(--primary);font-weight:700}
+.v-info h3{font-size:1.7rem;margin:4px 0 8px}
+.v-info p{color:var(--muted)}
+
+/* about */
+.about{background:var(--soft)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-art{background:var(--navy);border-radius:32px;padding:40px;color:var(--on-navy)}
+.about-art strong{font-size:2.2rem;line-height:1.1;letter-spacing:-.03em;display:block;margin-bottom:10px}
+.about-art p{opacity:.8}
+.about-art svg{width:100%;height:auto;margin-top:24px}
+.about p+p{margin-top:14px}
+.about p{color:var(--muted)}
+.link{display:inline-block;margin-top:24px;font-weight:700;color:var(--primary);border-bottom:2px solid currentColor}
+
+/* features */
+.f-list{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:1px solid var(--line)}
+.f-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.f-ico{flex:none;width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:1.5rem;border:1px solid var(--line)}
+.f-item h3{font-size:1.2rem;margin-bottom:4px;letter-spacing:-.02em}
+.f-item p{color:var(--muted)}
+
+/* vision */
+.vision{padding-top:0}
+.v-box{background:var(--navy);color:var(--on-navy);border-radius:36px;padding:clamp(36px,6vw,72px)}
+.v-box h2{max-width:20ch}
+.v-two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.18)}
+.v-two h3{font-size:1.3rem;margin-bottom:8px}
+.v-two p{opacity:.78}
+
+/* coming soon */
+.soon{text-align:center}
+.soon .container{max-width:780px}
+.soon h2{margin-inline:auto;max-width:18ch}
+.soon .lead{margin-inline:auto}
+.badge{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:14px 26px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:700}
+.badge i{font-style:normal;width:10px;height:10px;border-radius:50%;background:#38d27a;box-shadow:0 0 0 4px rgba(56,210,122,.28)}
+
+.dl{padding-top:0}
+.dl-box{background:var(--navy);color:var(--on-navy);border-radius:36px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;overflow:hidden}
+.dl-box .kicker{color:#7fb0ff}
+.dl-box h2{max-width:14ch}
+.dl-box .lead{color:var(--on-navy);opacity:.8}
+.store{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:12px 22px;border-radius:16px;background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.35);position:relative}
+.store small{display:block;font-size:.72rem;opacity:.8;line-height:1.1}
+.store b{font-size:1.3rem;line-height:1.1;letter-spacing:-.02em}
+.store em{font-style:normal;font-size:.72rem;font-weight:700;background:#38d27a;color:#04210f;border-radius:999px;padding:3px 10px;margin-left:6px}
+.apk-note{margin-top:14px;font-size:.88rem;opacity:.7;max-width:38ch}
+.store:hover{border-color:#3ddc84}
+.dl-points{list-style:none;margin-top:28px;display:grid;gap:8px;opacity:.85}
+.dl-points li::before{content:"✓";color:#7fb0ff;font-weight:800;margin-right:10px}
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(260px,70vw);height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.5));transform:rotate(4deg)}
+@media (max-width:900px){.dl-box{grid-template-columns:1fr}.phone{transform:none}}
+/* footer */
+.footer{background:var(--navy);color:var(--on-navy);padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer .logo img{height:42px}
+.footer p{opacity:.7;max-width:34ch;margin-top:12px}
+.f-col h3{font-size:1rem;margin-bottom:12px;letter-spacing:0}
+.f-col a{display:block;opacity:.72;padding:4px 0}
+.f-col a:hover{opacity:1}
+.f-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:.9rem;opacity:.7}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .toggle{display:flex}
+  .menu{position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 5% 20px;border-bottom:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  .menu a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu .cta{text-align:center;margin-top:14px;border:0}
+  .hero-grid,.about-grid,.v-two{grid-template-columns:1fr}
+  .v-grid,.f-list{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}.f-grid>:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
 
 <header class="header">
-    <div class="container navbar">
-        <a href="#home" class="logo">Vehicle<span>Go.</span></a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <nav class="nav-menu" id="navMenu">
-            <a href="#home">Home</a>
-            <a href="#vehicles">Vehicles</a>
-            <a href="#about">About Us</a>
-            <a href="#features">Features</a>
-            <a href="#contact" class="nav-cta">Get Started</a>
-        </nav>
-    </div>
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="VehicleGo home">
+      <img src="assets/logo.png" alt="VehicleGo">
+    </a>
+    <button class="toggle" id="toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#vehicles">Vehicles</a>
+      <a href="#about">About us</a>
+      <a href="#features">Features</a>
+      <a href="#app" class="cta">Download app</a>
+    </nav>
+  </div>
 </header>
 
 <main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">Vehicle rental and booking app</span>
+      <h1>Find your perfect <em>ride.</em></h1>
+      <p class="lead">VehicleGo is an app for renting and booking cars, bikes and scooters. Your journey, your vehicle, your choice.</p>
+      <div class="actions">
+        <a href="#app" class="btn btn-p">Download the app</a>
+        <a href="#vehicles" class="btn btn-o">See vehicle types</a>
+      </div>
+      <div class="trust"><span>✓ Cars, bikes and scooters</span><span>✓ Rent and book in one app</span></div>
+    </div>
+    <div class="media"><svg class="scene" viewBox="0 0 560 420" role="img" aria-label="A car driving on an open road past hills and the sun">
+      <rect width="560" height="420" rx="36" fill="var(--sky)"/>
+      <circle cx="430" cy="110" r="52" fill="#ffc94d"/>
+      <path d="M0 290 L110 170 L200 250 L300 150 L430 280 L560 200 V330 H0Z" fill="#9fc0fb" opacity=".75"/>
+      <path d="M0 310 L90 235 L170 300 L260 220 L380 310 L470 250 L560 300 V340 H0Z" fill="#6c9cf2"/>
+      <rect y="300" width="560" height="120" fill="var(--road)"/>
+      <line x1="0" y1="372" x2="560" y2="372" stroke="#fff" stroke-width="5" stroke-dasharray="34 26" class="dash" opacity=".85"/>
+      <g class="car-drive">
+        <ellipse cx="290" cy="338" rx="150" ry="12" fill="#000" opacity=".25"/>
+        <path d="M110 318 L120 276 Q126 262 142 258 L212 252 L252 220 Q262 212 276 212 L360 212 Q378 212 390 226 L420 262 L452 270 Q470 274 472 292 L474 318 Z" fill="#105fe8"/>
+        <path d="M228 254 L262 226 Q268 222 276 222 L318 222 L318 254Z M332 222 L362 222 Q372 222 378 230 L398 254 L332 254Z" fill="#dbe8ff"/>
+        <rect x="108" y="300" width="368" height="16" rx="6" fill="#0849bd"/>
+        <circle cx="448" cy="288" r="7" fill="#ffe08a"/>
+        <circle cx="168" cy="322" r="30" fill="#0a1220"/><circle cx="168" cy="322" r="14" fill="#c8d6f0"/>
+        <circle cx="404" cy="322" r="30" fill="#0a1220"/><circle cx="404" cy="322" r="14" fill="#c8d6f0"/>
+      </g>
+    </svg><img class="ph" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85" alt="Modern premium car" onerror="this.remove()"></div>
+  </div>
+</section>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-        <div class="container hero-grid">
+<section id="vehicles">
+  <div class="container">
+    <div class="head">
+      <span class="kicker">Vehicle categories</span>
+      <h2>A ride for every journey.</h2>
+      <p class="lead">The VehicleGo app brings these three vehicle types together, so you can rent the one your trip needs.</p>
+    </div>
+    <div class="v-grid">
+      <article class="v-card">
+        <div class="v-art"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="M20 98 L26 74 Q30 66 40 64 L84 60 L106 40 Q112 36 120 36 L168 36 Q178 36 184 44 L204 66 L220 72 Q228 74 228 84 L228 98Z" fill="#105fe8"/><path d="M96 62 L114 46 L150 46 L150 62Z M160 46 L170 46 L188 62 L160 62Z" fill="#dbe8ff"/><circle cx="68" cy="100" r="17" fill="#0a1220"/><circle cx="68" cy="100" r="7" fill="#c8d6f0"/><circle cx="182" cy="100" r="17" fill="#0a1220"/><circle cx="182" cy="100" r="7" fill="#c8d6f0"/></svg><img class="ph" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=85" alt="Sports car" loading="lazy" onerror="this.remove()"></div>
+        <div class="v-info"><small>Four wheelers</small><h3>Cars</h3><p>Comfortable options for daily travel and longer trips.</p></div>
+      </article>
+      <article class="v-card">
+        <div class="v-art"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="58" cy="94" r="26" fill="none" stroke="#0a1220" stroke-width="8"/><circle cx="188" cy="94" r="26" fill="none" stroke="#0a1220" stroke-width="8"/><path d="M58 94 L96 60 L148 60 L188 94 M96 60 L84 44 L108 44 M148 60 L160 40 L176 40" fill="none" stroke="#105fe8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="62" width="52" height="22" rx="8" fill="#105fe8"/></svg><img class="ph" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=85" alt="Motorcycle" loading="lazy" onerror="this.remove()"></div>
+        <div class="v-info"><small>Two wheelers</small><h3>Bikes</h3><p>Motorcycles for open roads and weekend plans.</p></div>
+      </article>
+      <article class="v-card">
+        <div class="v-art"><svg viewBox="0 0 240 130" aria-hidden="true"><circle cx="58" cy="100" r="18" fill="#0a1220"/><circle cx="58" cy="100" r="7" fill="#c8d6f0"/><circle cx="190" cy="100" r="18" fill="#0a1220"/><circle cx="190" cy="100" r="7" fill="#c8d6f0"/><path d="M184 98 L170 30 L150 30 M170 30 L190 26" fill="none" stroke="#0a1220" stroke-width="8" stroke-linecap="round"/><path d="M62 90 Q70 62 100 62 L146 62 Q160 62 162 78 L164 98 L110 98 Q100 84 80 90Z" fill="#105fe8"/><rect x="92" y="48" width="44" height="12" rx="6" fill="#0849bd"/></svg><img class="ph" src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=85" alt="Scooter" loading="lazy" onerror="this.remove()"></div>
+        <div class="v-info"><small>City rides</small><h3>Scooters</h3><p>Easy, light vehicles for everyday errands and commutes.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-            <div class="hero-content">
-                <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-art">
+      <strong>One platform.<br>Many ways to go.</strong>
+      <p>Cars, bikes and scooters, all in one app.</p>
+      <svg viewBox="0 0 400 60" aria-hidden="true"><path d="M0 40 Q100 0 200 30 T400 20" fill="none" stroke="#7fb0ff" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/><circle cx="400" cy="20" r="7" fill="#7fb0ff"/></svg>
+    </div>
+    <div>
+      <span class="kicker">About VehicleGo</span>
+      <h2>Making every journey easier.</h2>
+      <p class="lead">VehicleGo is a vehicle rental and booking app built to make renting simple.</p>
+      <p class="lead" style="margin-top:12px">The app puts vehicle options, dates and booking in one place, so you can plan your trip with confidence.</p>
+      <a href="#features" class="link">See what you get</a>
+    </div>
+  </div>
+</section>
 
-                <h1>
-                    Find Your Perfect
-                    <span>Ride.</span>
-                </h1>
+<section id="features">
+  <div class="container">
+    <div class="head">
+      <span class="kicker">Features</span>
+      <h2>Simple from the first tap.</h2>
+      <p class="lead">Everything is designed to make exploring vehicles quicker and clearer.</p>
+    </div>
+    <div class="f-list">
+      <div class="f-item"><div class="f-ico">🚘</div><div><h3>Browse vehicles</h3><p>See cars, bikes and scooters in one app.</p></div></div>
+      <div class="f-item"><div class="f-ico">📋</div><div><h3>Vehicle details</h3><p>Read the information that matters before you choose.</p></div></div>
+      <div class="f-item"><div class="f-ico">🔍</div><div><h3>Easy booking</h3><p>Pick your vehicle and plan your trip in a few taps.</p></div></div>
+      <div class="f-item"><div class="f-ico">⚡</div><div><h3>Convenience</h3><p>Fewer steps between searching and setting off.</p></div></div>
+      <div class="f-item"><div class="f-ico">📱</div><div><h3>Easy to use</h3><p>A clean interface that works well on any screen.</p></div></div>
+      <div class="f-item"><div class="f-ico">🤝</div><div><h3>Built around you</h3><p>Shaped by the needs of people planning a journey.</p></div></div>
+    </div>
+  </div>
+</section>
 
-                <p>
-                    Discover a smarter way to explore vehicle rental options.
-                    From everyday rides to memorable journeys, your next vehicle
-                    starts with VehicleGo.
-                </p>
+<section class="vision">
+  <div class="container">
+    <div class="v-box">
+      <h2>More than a ride. A simpler way to move.</h2>
+      <div class="v-two">
+        <div><h3>Our vision</h3><p>To make renting and booking a vehicle accessible and convenient for everyone.</p></div>
+        <div><h3>Our mission</h3><p>To use technology to simplify how people find, book and enjoy their rides.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="hero-actions">
-                    <a href="#vehicles" class="btn btn-primary">
-                        Explore Vehicles <span>→</span>
-                    </a>
-
-                    <a href="#about" class="btn btn-outline">
-                        Discover More
-                    </a>
-                </div>
-
-                <div class="hero-trust">
-                    <span>✓ Easy discovery</span>
-                    <span>✓ Convenient experience</span>
-                </div>
-            </div>
-
-            <div class="hero-image">
-                <div class="hero-image-overlay"></div>
-                <img
-                    src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85"
-                    alt="Modern premium car"
-                >
-
-                <div class="floating-card">
-                    <div class="floating-icon">🚘</div>
-                    <div>
-                        <strong>Your next ride</strong>
-                        <small>Starts with VehicleGo</small>
-                    </div>
-                </div>
-
-                <div class="image-label">DISCOVER. EXPLORE. GO.</div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Vehicle Categories -->
-    <section class="vehicles section" id="vehicles">
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="eyebrow">EXPLORE YOUR OPTIONS</span>
-                <h2>Find a ride for <span>every journey.</span></h2>
-                <p>Explore different vehicle categories with VehicleGo.</p>
-            </div>
-
-            <div class="vehicle-grid">
-
-                <article class="vehicle-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=85"
-                        alt="Car"
-                        loading="lazy"
-                    >
-                    <div class="vehicle-info">
-                        <span class="category-label">FOUR WHEELER</span>
-                        <h3>Cars</h3>
-                        <p>Explore cars for daily travel and longer journeys.</p>
-                    </div>
-                </article>
-
-                <article class="vehicle-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=85"
-                        alt="Motorcycle"
-                        loading="lazy"
-                    >
-                    <div class="vehicle-info">
-                        <span class="category-label">TWO WHEELER</span>
-                        <h3>Bikes</h3>
-                        <p>Discover two-wheelers for your next adventure.</p>
-                    </div>
-                </article>
-
-                <article class="vehicle-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=85"
-                        alt="Scooter"
-                        loading="lazy"
-                    >
-                    <div class="vehicle-info">
-                        <span class="category-label">CITY RIDES</span>
-                        <h3>Scooters</h3>
-                        <p>Find convenient options for everyday mobility.</p>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section class="about section" id="about">
-        <div class="container about-grid">
-
-            <div class="about-image">
-                <img
-                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1100&q=85"
-                    alt="Driving on an open road"
-                    loading="lazy"
-                >
-                <div class="experience-card">
-                    <strong>One Platform</strong>
-                    <span>Multiple possibilities</span>
-                </div>
-            </div>
-
-            <div class="about-content">
-                <span class="eyebrow">ABOUT VEHICLEGO</span>
-
-                <h2>Making every journey <span>easier.</span></h2>
-
-                <p>
-                    VehicleGo is designed to simplify the way people discover
-                    vehicle rental opportunities.
-                </p>
-
-                <p>
-                    Our goal is to bring vehicle discovery into one convenient
-                    digital experience, helping users explore options and plan
-                    their journeys with confidence.
-                </p>
-
-                <a href="#features" class="text-link">
-                    Discover our features →
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="features section" id="features">
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="eyebrow">THE VEHICLEGO EXPERIENCE</span>
-                <h2>Everything starts with <span>simplicity.</span></h2>
-                <p>Designed to make vehicle discovery more convenient.</p>
-            </div>
-
-            <div class="feature-grid">
-
-                <article class="feature-card">
-                    <div class="feature-icon">🚘</div>
-                    <h3>Explore Vehicles</h3>
-                    <p>Discover different vehicle categories in one place.</p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">📋</div>
-                    <h3>Vehicle Details</h3>
-                    <p>Explore relevant vehicle information with ease.</p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>Easy Discovery</h3>
-                    <p>Find vehicle options through a simple experience.</p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Convenience</h3>
-                    <p>Make your vehicle exploration more straightforward.</p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>User Friendly</h3>
-                    <p>Enjoy an accessible and easy-to-use interface.</p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🤝</div>
-                    <h3>User Focused</h3>
-                    <p>Built around the needs of people planning journeys.</p>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    
-    
-
-    <!-- Vision and Mission -->
-    <section class="vision section">
-        <div class="container">
-            <div class="vision-box">
-                <span class="eyebrow light-eyebrow">OUR PURPOSE</span>
-                <h2>More than a ride. A simpler way to move.</h2>
-
-                <div class="vision-grid">
-                    <div>
-                        <h3>Our Vision</h3>
-                        <p>
-                            To make vehicle discovery and rental experiences
-                            more accessible and convenient for everyone.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3>Our Mission</h3>
-                        <p>
-                            To use technology to simplify how people explore
-                            vehicle options and plan their journeys.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- App Download -->
-    <section class="download section" id="contact">
-        <div class="container download-content">
-            <span class="eyebrow">COMING SOON</span>
-
-            <h2>Your next journey is <span>closer than ever.</span></h2>
-
-            <p>
-                VehicleGo is getting ready to bring a convenient vehicle
-                discovery experience to your smartphone.
-            </p>
-
-            <div class="coming-soon">
-                <span>▶</span>
-                Android App Coming Soon
-            </div>
-        </div>
-    </section>
-
+<section class="dl" id="app">
+  <div class="container">
+    <div class="dl-box">
+      <div class="dl-copy">
+        <span class="kicker">Download</span>
+        <h2>Your next journey is closer than ever.</h2>
+        <p class="lead">Rent and book cars, bikes and scooters from your phone. Download the VehicleGo Android app and start renting.</p>
+        <a class="store" href="Vehicle-GO.apk" download="Vehicle-GO.apk" aria-label="Download VehicleGo for Android">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#3ddc84"><path d="M6 18c0 .6.4 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.6 0 1-.4 1-1V8H6v10zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8zm17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8zM15.5 2.2l1.3-1.3a.4.4 0 0 0-.6-.6l-1.5 1.5A5.9 5.9 0 0 0 12 1.2c-.9 0-1.7.2-2.5.6L8 .3a.4.4 0 0 0-.6.6l1.3 1.3A5.9 5.9 0 0 0 6 7h12a5.9 5.9 0 0 0-2.5-4.8zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+          <span><small>Download for</small><b>Android</b></span>
+          <em>APK</em>
+        </a>
+        <p class="apk-note">If Android asks, allow installs from your browser to open the file.</p>
+        <ul class="dl-points"><li>Cars, bikes and scooters in one app</li><li>Pick your vehicle and plan your trip</li><li>Simple, quick and easy to use</li></ul>
+      </div>
+      <div class="phone-wrap">
+        <svg class="phone" viewBox="0 0 280 560" role="img" aria-label="Preview of the VehicleGo app showing vehicle options">
+          <rect x="4" y="4" width="272" height="552" rx="42" fill="#0a1220" stroke="#2a3a5c" stroke-width="3"/>
+          <rect x="16" y="16" width="248" height="528" rx="32" fill="#f3f7ff"/>
+          <rect x="100" y="24" width="80" height="18" rx="9" fill="#0a1220"/>
+          <text x="34" y="82" font-size="20" font-weight="800" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Vehicle<tspan fill="#105fe8">Go.</tspan></text>
+          <rect x="34" y="100" width="212" height="40" rx="20" fill="#fff" stroke="#e2e9f5"/>
+          <text x="52" y="125" font-size="13" fill="#6b7a93" font-family="DM Sans,Arial,sans-serif">Find your ride</text>
+          <rect x="34" y="156" width="58" height="28" rx="14" fill="#105fe8"/><text x="48" y="175" font-size="12" font-weight="700" fill="#fff" font-family="DM Sans,Arial,sans-serif">Cars</text>
+          <rect x="98" y="156" width="58" height="28" rx="14" fill="#fff" stroke="#e2e9f5"/><text x="112" y="175" font-size="12" font-weight="700" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Bikes</text>
+          <rect x="162" y="156" width="84" height="28" rx="14" fill="#fff" stroke="#e2e9f5"/><text x="176" y="175" font-size="12" font-weight="700" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Scooters</text>
+          <rect x="34" y="202" width="212" height="116" rx="20" fill="#dbe8ff"/>
+          <path d="M70 286 L76 262 Q80 256 88 254 L120 252 L138 238 L180 238 Q190 238 196 246 L208 262 L216 266 L216 286Z" fill="#105fe8"/>
+          <circle cx="102" cy="288" r="11" fill="#0a1220"/><circle cx="188" cy="288" r="11" fill="#0a1220"/>
+          <text x="46" y="226" font-size="13" font-weight="800" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Cars</text>
+          <rect x="34" y="334" width="212" height="76" rx="20" fill="#fff" stroke="#e2e9f5"/>
+          <circle cx="66" cy="372" r="18" fill="#dbe8ff"/><circle cx="60" cy="378" r="6" fill="none" stroke="#105fe8" stroke-width="3"/><circle cx="74" cy="378" r="6" fill="none" stroke="#105fe8" stroke-width="3"/>
+          <text x="96" y="368" font-size="14" font-weight="800" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Bikes</text>
+          <text x="96" y="386" font-size="11" fill="#6b7a93" font-family="DM Sans,Arial,sans-serif">Two-wheelers for trips</text>
+          <rect x="34" y="424" width="212" height="76" rx="20" fill="#fff" stroke="#e2e9f5"/>
+          <circle cx="66" cy="462" r="18" fill="#dbe8ff"/><circle cx="60" cy="468" r="5" fill="none" stroke="#105fe8" stroke-width="3"/><circle cx="74" cy="468" r="5" fill="none" stroke="#105fe8" stroke-width="3"/>
+          <text x="96" y="458" font-size="14" font-weight="800" fill="#14213d" font-family="DM Sans,Arial,sans-serif">Scooters</text>
+          <text x="96" y="476" font-size="11" fill="#6b7a93" font-family="DM Sans,Arial,sans-serif">Easy city rides</text>
+          <rect x="94" y="520" width="92" height="5" rx="3" fill="#14213d" opacity=".25"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- Footer -->
 <footer class="footer">
-    <div class="container">
-
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#home" class="logo footer-logo">Vehicle<span>Go.</span></a>
-                <p>
-                    Your Journey. Your Vehicle. Your Choice.
-                    Discover a convenient way to explore vehicle rental options.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <h3>Explore</h3>
-                <a href="#home">Home</a>
-                <a href="#vehicles">Vehicles</a>
-                <a href="#about">About Us</a>
-                <a href="#features">Features</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>Get Started</h3>
-                <a href="#contact">Download App</a>
-                <a href="#contact">Coming Soon</a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> VehicleGo. All Rights Reserved.</p>
-            <a href="#home">Back to top ↑</a>
-        </div>
-
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="#home" class="logo" aria-label="VehicleGo home">
+          <img src="assets/logo.png" alt="VehicleGo">
+        </a>
+        <p>Your journey. Your vehicle. Your choice.</p>
+      </div>
+      <div class="f-col"><h3>Explore</h3><a href="#vehicles">Vehicles</a><a href="#about">About us</a><a href="#features">Features</a></div>
+      <div class="f-col"><h3>Get started</h3><a href="#app">Android app</a><a href="#home">Back to top</a></div>
     </div>
+    <div class="f-bot"><span>© <span id="year">2026</span> VehicleGo. All rights reserved.</span></div>
+  </div>
 </footer>
 
 <script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
-
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navMenu.classList.toggle("active");
-        menuToggle.classList.toggle("active");
-        menuToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    navMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("active");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
+document.getElementById("year").textContent=new Date().getFullYear();
+var t=document.getElementById("toggle"),m=document.getElementById("menu");
+function close(){m.classList.remove("open");t.classList.remove("on");t.setAttribute("aria-expanded","false")}
+t.addEventListener("click",function(){var o=m.classList.toggle("open");t.classList.toggle("on",o);t.setAttribute("aria-expanded",o)});
+m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 </script>
-
 </body>
 </html>
